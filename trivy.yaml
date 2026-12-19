@@ -8,8 +8,6 @@ scan:
   skip-dirs:
     - web/node_modules
     - api
-  skip-files:
-    - apps/pyqvault/Dockerfile.dockerignore
 misconfiguration:
   helm:
     set:

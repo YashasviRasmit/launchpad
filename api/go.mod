@@ -1,4 +1,4 @@
-module github.com/YashasviRasmit/bupyqs/launchpad/api
+module github.com/YashasviRasmit/launchpad/api
 
 go 1.27.0
 

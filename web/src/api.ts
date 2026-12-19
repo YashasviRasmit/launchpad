@@ -1,4 +1,4 @@
-// Types and calls for the Launchpad API (see launchpad/api/internal/httpapi).
+// Types and calls for the Launchpad API (see api/internal/httpapi).
 
 export type Health = "Healthy" | "Progressing" | "Degraded" | "Missing" | "Suspended" | "Unknown" | "Deleting";
 

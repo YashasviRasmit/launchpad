@@ -1,14 +1,15 @@
-# Launchpad: everyday commands. Run them from the launchpad/ folder (WSL2 on Windows).
+# Launchpad: everyday commands. Run them from the repository root (WSL2 on Windows).
 # `make help` lists them.
 
 SHELL := /bin/bash
 .DEFAULT_GOAL := help
 
-REPO_ROOT   := $(abspath ..)
 TAG         ?= main
 LAUNCHPAD   := ghcr.io/yashasvirasmit/launchpad:$(TAG)
 PYQVAULT    := ghcr.io/yashasvirasmit/pyqvault:main
 CLUSTER     ?= launchpad
+# PYQ Vault, the first service on the platform, lives in its own repository.
+PYQVAULT_SRC ?= ../bupyqs
 BRANCH      ?= $(shell git rev-parse --abbrev-ref HEAD 2>/dev/null)
 
 .PHONY: help
@@ -49,16 +50,16 @@ test-charts: ## Lint both Helm charts and validate the rendered YAML with kubeco
 test-alerts: ## Check the Prometheus alert rules and run their unit tests with promtool
 	scripts/check-alerts.sh
 
-.PHONY: check-site
-check-site: ## Check PYQ Vault's data: every paper exists and is a real PDF
-	node scripts/check-site-data.mjs
-
 ## ---- Build ----
 
 .PHONY: images
-images: ## Build the Launchpad and PYQ Vault images
+images: $(PYQVAULT_SRC) ## Build the Launchpad and PYQ Vault images
 	docker build -t $(LAUNCHPAD) --build-arg VERSION=$$(git rev-parse --short HEAD) .
-	docker build -t $(PYQVAULT) --build-arg GIT_SHA=$$(git rev-parse HEAD) -f apps/pyqvault/Dockerfile $(REPO_ROOT)
+	docker build -t $(PYQVAULT) --build-arg GIT_SHA=$$(git -C $(PYQVAULT_SRC) rev-parse HEAD) \
+	  -f $(PYQVAULT_SRC)/container/Dockerfile $(PYQVAULT_SRC)
+
+$(PYQVAULT_SRC):
+	git clone https://github.com/YashasviRasmit/bupyqs.git $(PYQVAULT_SRC)
 
 ## ---- Run the platform ----
 

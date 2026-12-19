@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/YashasviRasmit/bupyqs/launchpad/api/internal/catalog"
-	"github.com/YashasviRasmit/bupyqs/launchpad/api/internal/github"
+	"github.com/YashasviRasmit/launchpad/api/internal/catalog"
+	"github.com/YashasviRasmit/launchpad/api/internal/github"
 )
 
 var t0 = time.Date(2026, 12, 19, 10, 0, 0, 0, time.UTC)
@@ -36,7 +36,7 @@ func testCatalog() fakeCatalog {
 		"pyqvault": {
 			Name: "pyqvault", Previewable: true, RepoSlug: "YashasviRasmit/bupyqs",
 			RepoURL: "https://github.com/YashasviRasmit/bupyqs.git", Image: "ghcr.io/yashasvirasmit/pyqvault",
-			ChartPath: "launchpad/charts/preview-app", DefaultRevision: "main", Port: 8080, HealthPath: "/healthz",
+			ChartPath: "charts/preview-app", DefaultRevision: "main", Port: 8080, HealthPath: "/healthz",
 		},
 		"launchpad": {Name: "launchpad"},
 	}

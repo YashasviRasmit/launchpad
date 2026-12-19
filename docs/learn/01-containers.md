@@ -13,20 +13,19 @@ Every later tool in this project (Kubernetes, Helm, Argo CD) moves images around
 
 ## How Launchpad uses it
 
-- [`apps/pyqvault/Dockerfile`](../../apps/pyqvault/Dockerfile) builds PYQ Vault in two
+- [PYQ Vault's Dockerfile](https://github.com/YashasviRasmit/bupyqs/blob/main/container/Dockerfile) (in the bupyqs repository) builds the site in two
   **stages**: a Node stage runs the site's prerender script, then only the output is
   copied into an `nginx-unprivileged` image. Build tools never ship.
 - [`Dockerfile`](../../Dockerfile) builds the portal in three stages: Node builds the
   React UI, Go compiles a static binary with the UI embedded, and the final image is
   **distroless** (no shell, no package manager), about 30 MB, running as uid 65532.
-- [`apps/pyqvault/nginx.conf`](../../apps/pyqvault/nginx.conf) listens on 8080 (non-root
+- [its `nginx.conf`](https://github.com/YashasviRasmit/bupyqs/blob/main/container/nginx.conf) listens on 8080 (non-root
   users cannot bind ports under 1024) and exposes `/healthz` for probes.
 - `.dockerignore` files keep `.git`, `node_modules` and secrets out of the build context.
 
 ## Try it
 
 ```bash
-cd launchpad
 make images
 docker images | grep yashasvirasmit          # compare the sizes
 docker run --rm -p 8081:8080 --read-only --tmpfs /tmp ghcr.io/yashasvirasmit/pyqvault:main
@@ -35,7 +34,7 @@ docker run --rm --entrypoint sh ghcr.io/yashasvirasmit/launchpad:main   # fails:
 docker history ghcr.io/yashasvirasmit/pyqvault:main                     # one line per layer
 ```
 
-Change one line in `styles.css` and rebuild: notice which steps say `CACHED`. Layer
+Change one line in `../bupyqs/styles.css` and rebuild: notice which steps say `CACHED`. Layer
 order matters: copy what changes least first.
 
 ## Check yourself

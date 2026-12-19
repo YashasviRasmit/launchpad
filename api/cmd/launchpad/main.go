@@ -23,14 +23,14 @@ import (
 	"k8s.io/client-go/rest"
 	"k8s.io/client-go/tools/clientcmd"
 
-	"github.com/YashasviRasmit/bupyqs/launchpad/api/internal/argocd"
-	"github.com/YashasviRasmit/bupyqs/launchpad/api/internal/catalog"
-	"github.com/YashasviRasmit/bupyqs/launchpad/api/internal/config"
-	"github.com/YashasviRasmit/bupyqs/launchpad/api/internal/github"
-	"github.com/YashasviRasmit/bupyqs/launchpad/api/internal/httpapi"
-	"github.com/YashasviRasmit/bupyqs/launchpad/api/internal/preview"
-	"github.com/YashasviRasmit/bupyqs/launchpad/api/internal/scaffold"
-	"github.com/YashasviRasmit/bupyqs/launchpad/api/internal/webui"
+	"github.com/YashasviRasmit/launchpad/api/internal/argocd"
+	"github.com/YashasviRasmit/launchpad/api/internal/catalog"
+	"github.com/YashasviRasmit/launchpad/api/internal/config"
+	"github.com/YashasviRasmit/launchpad/api/internal/github"
+	"github.com/YashasviRasmit/launchpad/api/internal/httpapi"
+	"github.com/YashasviRasmit/launchpad/api/internal/preview"
+	"github.com/YashasviRasmit/launchpad/api/internal/scaffold"
+	"github.com/YashasviRasmit/launchpad/api/internal/webui"
 )
 
 // version is set at build time with -ldflags "-X main.version=...".

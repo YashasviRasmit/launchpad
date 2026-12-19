@@ -59,9 +59,16 @@ because the ApplicationSet would recreate them.
 
 ### 4. One shared chart, values per preview
 
-Every preview uses `charts/preview-app`, read from the same commit as the preview, so a
-pull request that changes the chart previews the chart change too. Services describe
-themselves with Backstage-format catalog annotations (image, port, health path, chart).
+Every preview uses `charts/preview-app` from this repository, and services live in their
+own repositories (PYQ Vault is in `YashasviRasmit/bupyqs`). The chart follows the
+platform's `main` branch; the service's code version travels in the image tag
+(`sha-<commit>`). So app teams never touch Kubernetes YAML, and one chart fix reaches every
+service. Services describe themselves with Backstage-format catalog annotations (image,
+port, health path, and `launchpad.dev/chart-repo` pointing here).
+
+- Trade-off: a service cannot change its own deployment shape in a pull request. A service
+  that needs that can keep its own chart: leave out `chart-repo` and the chart then follows
+  the service's commit instead.
 
 ### 5. Gateway API with Envoy Gateway
 
@@ -113,7 +120,7 @@ compromise in March 2026 is the textbook example). Dependabot proposes updates w
 | Alert rules: syntax and unit tests with promtool | `make test-alerts`, CI |
 | Dockerfile, chart and Terraform misconfiguration scan | Trivy config, CI |
 | Image vulnerabilities | Trivy image, CI |
-| Whole platform on a real cluster: Terraform apply, preview created through the API, site fetched through the gateway, tools reachable, Prometheus scraping | `launchpad-e2e` workflow |
+| Whole platform on a real cluster: Terraform apply, preview created through the API, site fetched through the gateway, tools reachable, Prometheus scraping | `e2e` workflow |
 
 ## Known limits
 

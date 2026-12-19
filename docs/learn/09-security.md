@@ -13,12 +13,12 @@ who can do what in the cluster, and what a compromised container could reach.
 |---------|-------|
 | Actions pinned by commit SHA (tags can be moved by an attacker, as happened to trivy-action in March 2026) | all workflows |
 | Least-privilege `permissions:` per job | all workflows |
-| Trivy image scan; fixable criticals fail the build; results in GitHub code scanning | `launchpad-images.yml` |
-| Trivy config scan of Dockerfiles, charts and Terraform | `launchpad-ci.yml`, [`trivy.yaml`](../../trivy.yaml) |
+| Trivy image scan; fixable criticals fail the build; results in GitHub code scanning | `images.yml` |
+| Trivy config scan of Dockerfiles, charts and Terraform | `ci.yml`, [`trivy.yaml`](../../trivy.yaml) |
 | CodeQL static analysis | `codeql.yml` |
-| SBOM and SLSA provenance attached to images | `launchpad-images.yml` |
-| cosign keyless signing (identity from GitHub OIDC, no keys to leak) | `launchpad-images.yml` |
-| Dependabot for actions, Go, npm, Docker and Terraform | [`.github/dependabot.yml`](../../../.github/dependabot.yml) |
+| SBOM and SLSA provenance attached to images | `images.yml` |
+| cosign keyless signing (identity from GitHub OIDC, no keys to leak) | `images.yml` |
+| Dependabot for actions, Go, npm, Docker and Terraform | [`.github/dependabot.yml`](../../.github/dependabot.yml) |
 
 **Cluster** (what a preview can do):
 
@@ -45,7 +45,7 @@ kubectl auth can-i create deployments -n default --as system:serviceaccount:laun
 kubectl -n preview-<name> run root-test --image=busybox --restart=Never -- id
 # Verify a signed image from main
 cosign verify ghcr.io/yashasvirasmit/launchpad:main \
-  --certificate-identity-regexp 'https://github.com/YashasviRasmit/bupyqs/.*' \
+  --certificate-identity-regexp 'https://github.com/YashasviRasmit/launchpad/.*' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 trivy image ghcr.io/yashasvirasmit/pyqvault:main
 ```

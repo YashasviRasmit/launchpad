@@ -6,8 +6,9 @@ in about a minute, with its own URL, guard rails, metrics and an expiry time. No
 writes YAML or asks an ops team.
 
 The first service on the platform is **PYQ Vault**, the previous-year question paper site
-in this repository (live at [bupyqs.vercel.app](https://bupyqs.vercel.app)). Launchpad
-packages it as a hardened container and previews every change to it before it ships.
+in [YashasviRasmit/bupyqs](https://github.com/YashasviRasmit/bupyqs) (live at
+[bupyqs.vercel.app](https://bupyqs.vercel.app)). That repository packages the site as a
+hardened container, and Launchpad previews every pull request to it before it ships.
 
 ![The Launchpad portal: four previews, one failing because CI has not pushed its image yet](docs/images/portal.png)
 
@@ -30,14 +31,14 @@ tools those teams use today:
 
 | Area | Tool | Where |
 |------|------|-------|
-| Containers | Docker multi-stage builds, distroless, non-root | [`Dockerfile`](Dockerfile), [`apps/pyqvault`](apps/pyqvault) |
+| Containers | Docker multi-stage builds, distroless, non-root | [`Dockerfile`](Dockerfile), [PYQ Vault's Dockerfile](https://github.com/YashasviRasmit/bupyqs/blob/main/container/Dockerfile) |
 | Orchestration | Kubernetes 1.37 on kind | [`deploy/kind-config.yaml`](deploy/kind-config.yaml) |
 | Infrastructure as code | Terraform (kind, Helm and Kubernetes providers) | [`terraform/`](terraform) |
 | Packaging | Helm 4 charts | [`charts/`](charts) |
 | GitOps | Argo CD 3.6: Applications, ApplicationSet pull request generator, AppProject | [`charts/launchpad/templates/argocd.yaml`](charts/launchpad/templates/argocd.yaml) |
 | Traffic | Gateway API with Envoy Gateway (ingress-nginx was retired in March 2026) | [`gateway.yaml`](charts/launchpad/templates/gateway.yaml), [`httproute.yaml`](charts/preview-app/templates/httproute.yaml) |
 | Observability | Prometheus, Grafana, Alertmanager (kube-prometheus-stack), custom metrics, SLO alerts with unit tests | [`monitoring.yaml`](charts/launchpad/templates/monitoring.yaml), [`tests/alerts`](tests/alerts) |
-| CI/CD | GitHub Actions: tests, image builds, kind end-to-end test | [`.github/workflows`](../.github/workflows) |
+| CI/CD | GitHub Actions: tests, image builds, kind end-to-end test | [`.github/workflows`](.github/workflows) |
 | Supply chain security | Trivy (images and config), CodeQL, SBOM, provenance, cosign keyless signing, actions pinned by SHA, Dependabot | same |
 | Kubernetes security | Pod Security Admission `restricted`, NetworkPolicy, ResourceQuota, LimitRange, least-privilege RBAC | [`guardrails.yaml`](charts/preview-app/templates/guardrails.yaml), [`rbac.yaml`](charts/launchpad/templates/rbac.yaml) |
 | Platform API | Go 1.27, client-go, Prometheus client | [`api/`](api) |
@@ -76,9 +77,9 @@ Tools: Docker, `kind`, `kubectl`, `helm`, `terraform`, `make`, Go 1.27 and Node 
 last two only for `make dev` and tests).
 
 ```bash
-git clone https://github.com/YashasviRasmit/bupyqs.git
-cd bupyqs/launchpad
-make up        # builds the images, then Terraform creates the cluster and installs everything (8-12 min first time)
+git clone https://github.com/YashasviRasmit/launchpad.git
+cd launchpad
+make up        # clones PYQ Vault next to it, builds the images, then Terraform creates the cluster and installs everything (8-12 min first time)
 make smoke     # creates a preview through the API and fetches it through the gateway
 ```
 
@@ -133,19 +134,17 @@ code. [docs/roadmap.md](docs/roadmap.md) is what to build next.
 ## Repository layout
 
 ```
-launchpad/
-  api/            Go API: catalog, previews, GitHub, Argo CD store, scaffolder, HTTP + metrics
-  web/            React portal
-  charts/
-    launchpad/    the platform: portal, janitor, RBAC, gateway, Argo CD project and ApplicationSet, monitoring
-    preview-app/  the chart every preview is deployed from
-  apps/pyqvault/  container image for PYQ Vault (nginx, non-root)
-  terraform/      kind cluster + Envoy Gateway + Argo CD + kube-prometheus-stack + Launchpad
-  deploy/         kind config for running without Terraform
-  scripts/        chart, alert and site-data checks, smoke test
-  tests/alerts/   promtool unit tests for the alert rules
-  docs/           design, learning guides, interview prep, roadmap
+api/            Go API: catalog, previews, GitHub, Argo CD store, scaffolder, HTTP + metrics
+web/            React portal
+charts/
+  launchpad/    the platform: portal, janitor, RBAC, gateway, Argo CD project and ApplicationSet, monitoring
+  preview-app/  the chart every preview is deployed from
+terraform/      kind cluster + Envoy Gateway + Argo CD + kube-prometheus-stack + Launchpad
+deploy/         kind config for running without Terraform
+scripts/        chart and alert checks, smoke test
+tests/alerts/   promtool unit tests for the alert rules
+docs/           design, learning guides, interview prep, roadmap
 ```
 
-The PYQ Vault site itself (the repository root) is unchanged and still deploys to Vercel;
-`.vercelignore` keeps `launchpad/` and `.github/` out of that deployment.
+PYQ Vault itself stays in its own repository and still deploys to Vercel; its container
+image is built there and pulled by previews from GitHub Container Registry.

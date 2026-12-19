@@ -14,10 +14,10 @@ import (
 
 	"github.com/prometheus/client_golang/prometheus"
 
-	"github.com/YashasviRasmit/bupyqs/launchpad/api/internal/catalog"
-	"github.com/YashasviRasmit/bupyqs/launchpad/api/internal/github"
-	"github.com/YashasviRasmit/bupyqs/launchpad/api/internal/preview"
-	"github.com/YashasviRasmit/bupyqs/launchpad/api/internal/scaffold"
+	"github.com/YashasviRasmit/launchpad/api/internal/catalog"
+	"github.com/YashasviRasmit/launchpad/api/internal/github"
+	"github.com/YashasviRasmit/launchpad/api/internal/preview"
+	"github.com/YashasviRasmit/launchpad/api/internal/scaffold"
 )
 
 // PullRequestLister lists open pull requests of a repository.
@@ -86,7 +86,7 @@ func New(d Deps) http.Handler {
 	ui := d.UI
 	if ui == nil {
 		ui = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			writeText(w, "Launchpad API is running. The portal UI is not built into this binary: run `npm run build` in launchpad/web.")
+			writeText(w, "Launchpad API is running. The portal UI is not built into this binary: run `make dev`, or `npm run build` in web/.")
 		})
 	}
 	mux.Handle("/", ui)

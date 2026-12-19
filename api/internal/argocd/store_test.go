@@ -12,7 +12,7 @@ import (
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	dynamicfake "k8s.io/client-go/dynamic/fake"
 
-	"github.com/YashasviRasmit/bupyqs/launchpad/api/internal/preview"
+	"github.com/YashasviRasmit/launchpad/api/internal/preview"
 )
 
 func newFakeStore(objects ...runtime.Object) (*Store, *dynamicfake.FakeDynamicClient) {
@@ -26,7 +26,7 @@ func testSpec() preview.Spec {
 	expires := created.Add(4 * time.Hour)
 	return preview.Spec{
 		Name: "pyqvault-pr12-ab12", Service: "pyqvault", Kind: preview.KindManual, Ref: "pr-12", PR: 12,
-		RepoURL: "https://github.com/YashasviRasmit/bupyqs.git", ChartPath: "launchpad/charts/preview-app",
+		RepoURL: "https://github.com/YashasviRasmit/bupyqs.git", ChartPath: "charts/preview-app",
 		Revision: "abcdef1234567890", Image: "ghcr.io/yashasvirasmit/pyqvault", ImageTag: "sha-abcdef1",
 		Port: 8080, Health: "/healthz", Host: "pyqvault-pr12-ab12.localtest.me",
 		URL: "http://pyqvault-pr12-ab12.localtest.me", Namespace: "preview-pyqvault-pr12-ab12",
@@ -49,7 +49,7 @@ func TestApplicationShape(t *testing.T) {
 		"namespace":   {str("metadata", "namespace"), "argocd"},
 		"project":     {str("spec", "project"), "previews"},
 		"revision":    {str("spec", "source", "targetRevision"), "abcdef1234567890"},
-		"path":        {str("spec", "source", "path"), "launchpad/charts/preview-app"},
+		"path":        {str("spec", "source", "path"), "charts/preview-app"},
 		"destination": {str("spec", "destination", "namespace"), "preview-pyqvault-pr12-ab12"},
 		"image tag":   {str("spec", "source", "helm", "valuesObject", "image", "tag"), "sha-abcdef1"},
 		"host":        {str("spec", "source", "helm", "valuesObject", "host"), "pyqvault-pr12-ab12.localtest.me"},

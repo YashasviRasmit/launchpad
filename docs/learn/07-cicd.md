@@ -13,13 +13,14 @@ image ready to deploy.
 
 ## How Launchpad uses it
 
-Four workflows in [`.github/workflows`](../../../.github/workflows):
+Four workflows in [`.github/workflows`](../../.github/workflows), plus the image and data
+checks in the bupyqs repository:
 
 | Workflow | Does |
 |----------|------|
-| `launchpad-ci.yml` | Parallel jobs: Go vet and race tests, UI typecheck/tests/build, Helm lint and kubeconform, promtool alert tests, Terraform fmt/validate, Trivy config scan, PYQ Vault data check |
-| `launchpad-images.yml` | Builds both images, scans with Trivy, pushes to GHCR with tags `sha-<commit>`, `pr-<n>`, `main`, adds SBOM and provenance, signs `main` images with cosign |
-| `launchpad-e2e.yml` | Creates the whole platform with Terraform on kind inside the runner, runs the smoke test, checks tools and Prometheus; uploads diagnostics on failure |
+| `ci.yml` | Parallel jobs: Go vet and race tests, UI typecheck/tests/build, Helm lint and kubeconform, promtool alert tests, Terraform fmt/validate, Trivy config scan |
+| `images.yml` | Builds the portal image (bupyqs builds PYQ Vault's the same way), scans with Trivy, pushes to GHCR with tags `sha-<commit>`, `pr-<n>`, `main`, adds SBOM and provenance, signs `main` images with cosign |
+| `e2e.yml` | Creates the whole platform with Terraform on kind inside the runner, runs the smoke test, checks tools and Prometheus; uploads diagnostics on failure |
 | `codeql.yml` | Static analysis of the Go and TypeScript code |
 
 Details worth noticing:
@@ -35,7 +36,7 @@ Details worth noticing:
 
 ## Try it
 
-- Open a pull request that changes `styles.css`. Watch the checks, then add the `preview`
+- In bupyqs, open a pull request that changes `styles.css`. Watch the checks, then add the `preview`
   label and open the preview from the portal.
 - Break a test on purpose (`api/internal/catalog/catalog_test.go`), push, read the failure.
 - Run the same checks locally: `make test`.

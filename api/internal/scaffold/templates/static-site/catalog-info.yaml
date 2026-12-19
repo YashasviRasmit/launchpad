@@ -1,5 +1,5 @@
 # Backstage-style catalog entry. Copy this file into Launchpad's catalog folder
-# (launchpad/charts/launchpad/catalog/) to give [[ .Name ]] preview environments.
+# (charts/launchpad/catalog/ in the Launchpad repository) to give [[ .Name ]] preview environments.
 apiVersion: backstage.io/v1alpha1
 kind: Component
 metadata:

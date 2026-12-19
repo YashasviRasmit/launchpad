@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/YashasviRasmit/bupyqs/launchpad/api/internal/catalog"
-	"github.com/YashasviRasmit/bupyqs/launchpad/api/internal/github"
+	"github.com/YashasviRasmit/launchpad/api/internal/catalog"
+	"github.com/YashasviRasmit/launchpad/api/internal/github"
 )
 
 // Catalog is the part of the service catalog the Manager needs.

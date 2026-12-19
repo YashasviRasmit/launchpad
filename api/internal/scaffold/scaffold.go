@@ -19,7 +19,7 @@ import (
 	"text/template"
 	"time"
 
-	"github.com/YashasviRasmit/bupyqs/launchpad/api/internal/catalog"
+	"github.com/YashasviRasmit/launchpad/api/internal/catalog"
 )
 
 //go:embed all:templates

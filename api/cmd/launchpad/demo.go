@@ -4,10 +4,10 @@ import (
 	"context"
 	"time"
 
-	"github.com/YashasviRasmit/bupyqs/launchpad/api/internal/catalog"
-	"github.com/YashasviRasmit/bupyqs/launchpad/api/internal/config"
-	"github.com/YashasviRasmit/bupyqs/launchpad/api/internal/github"
-	"github.com/YashasviRasmit/bupyqs/launchpad/api/internal/preview"
+	"github.com/YashasviRasmit/launchpad/api/internal/catalog"
+	"github.com/YashasviRasmit/launchpad/api/internal/config"
+	"github.com/YashasviRasmit/launchpad/api/internal/github"
+	"github.com/YashasviRasmit/launchpad/api/internal/preview"
 )
 
 // Demo mode shows the portal with realistic sample data and no cluster, which is handy for

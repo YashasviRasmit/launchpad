@@ -13,7 +13,7 @@ import (
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 
-	"github.com/YashasviRasmit/bupyqs/launchpad/api/internal/preview"
+	"github.com/YashasviRasmit/launchpad/api/internal/preview"
 )
 
 type middleware func(http.Handler) http.Handler

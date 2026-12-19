@@ -23,15 +23,15 @@ variable "base_domain" {
 }
 
 variable "repo_owner" {
-  description = "GitHub owner of the repository Argo CD deploys previews from."
+  description = "GitHub owner of this repository (Argo CD reads the shared preview chart from it)."
   type        = string
   default     = "YashasviRasmit"
 }
 
 variable "repo_name" {
-  description = "GitHub repository Argo CD deploys previews from."
+  description = "This repository's name (Argo CD reads the shared preview chart from it)."
   type        = string
-  default     = "bupyqs"
+  default     = "launchpad"
 }
 
 variable "git_revision" {

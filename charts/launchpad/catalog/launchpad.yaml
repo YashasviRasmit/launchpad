@@ -7,10 +7,10 @@ metadata:
   title: Launchpad
   description: The internal developer platform itself. Self-service preview environments on Kubernetes with GitOps.
   annotations:
-    github.com/project-slug: YashasviRasmit/bupyqs
+    github.com/project-slug: YashasviRasmit/launchpad
   tags: [platform, go, react, argocd]
   links:
-    - url: https://github.com/YashasviRasmit/bupyqs/tree/main/launchpad
+    - url: https://github.com/YashasviRasmit/launchpad
       title: Source code
 spec:
   type: service

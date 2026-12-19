@@ -1,4 +1,4 @@
-# Launchpad chart values. Terraform (launchpad/terraform) sets the ones marked "set by Terraform".
+# Launchpad chart values. Terraform (terraform/) sets the ones marked "set by Terraform".
 
 image:
   repository: ghcr.io/yashasvirasmit/launchpad
@@ -17,11 +17,12 @@ argocd:
   namespace: argocd
   project: previews
 
-# Git repository Argo CD deploys previews from.
+# This repository: Argo CD reads the shared preview chart (charts/preview-app) from it.
 repo:
   owner: YashasviRasmit
-  name: bupyqs
-  # Set by Terraform before the platform is merged to main, to test a branch.
+  name: launchpad
+  revision: main
+  # Set by Terraform to try a branch of the platform before it is merged to main.
   revisionOverride: ""
 
 portal:
@@ -48,7 +49,7 @@ gateway:
   name: launchpad
   className: launchpad
   envoyNamespace: envoy-gateway-system
-  # kind maps this node port to port 80 on your laptop (see launchpad/deploy/kind-config.yaml or terraform/cluster.tf).
+  # kind maps this node port to port 80 on your laptop (see deploy/kind-config.yaml or terraform/cluster.tf).
   nodePort: 30080
 
 # Routes to the platform's own tools: <host>.<baseDomain> -> service:port in namespace.
@@ -65,8 +66,12 @@ prPreviews:
   requeueAfterSeconds: 120
   services:
     - name: pyqvault
+      # The service's own repository: its pull requests become previews.
+      repo:
+        owner: YashasviRasmit
+        name: bupyqs
       image: ghcr.io/yashasvirasmit/pyqvault
-      chartPath: launchpad/charts/preview-app
+      chartPath: charts/preview-app
       port: 8080
       healthPath: /healthz
 

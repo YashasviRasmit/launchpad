@@ -1,6 +1,6 @@
 // Package webui serves the portal's built React files, embedded in the binary at build time.
 //
-// The Dockerfile copies launchpad/web/dist here before `go build`. Without a build, only a
+// The Dockerfile copies web/dist here before `go build`. Without a build, only a
 // placeholder is embedded and Handler returns nil, so the API still runs.
 package webui
 

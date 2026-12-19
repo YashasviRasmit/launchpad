@@ -39,13 +39,13 @@ type Config struct {
 	GitHubToken   string // GITHUB_TOKEN, "" (public repositories work without one, at a lower rate limit)
 	GitHubEnabled bool   // LAUNCHPAD_GITHUB_ENABLED, true
 
-	PlatformRepoURL   string // LAUNCHPAD_PLATFORM_REPO_URL, "https://github.com/YashasviRasmit/bupyqs.git"
-	PlatformChartPath string // LAUNCHPAD_PLATFORM_CHART_PATH, "launchpad/charts/preview-app"
+	PlatformRepoURL   string // LAUNCHPAD_PLATFORM_REPO_URL, "https://github.com/YashasviRasmit/launchpad.git"
+	PlatformChartPath string // LAUNCHPAD_PLATFORM_CHART_PATH, "charts/preview-app"
 
 	LinkArgoCD     string // LAUNCHPAD_LINK_ARGOCD, "http://argocd.localtest.me"
 	LinkGrafana    string // LAUNCHPAD_LINK_GRAFANA, "http://grafana.localtest.me"
 	LinkPrometheus string // LAUNCHPAD_LINK_PROMETHEUS, "http://prometheus.localtest.me"
-	LinkRepo       string // LAUNCHPAD_LINK_REPO, "https://github.com/YashasviRasmit/bupyqs"
+	LinkRepo       string // LAUNCHPAD_LINK_REPO, "https://github.com/YashasviRasmit/launchpad"
 }
 
 // FromEnv reads the configuration from the process environment.
@@ -102,12 +102,12 @@ func Load(getenv func(string) string) (Config, error) {
 		RevisionOverride:  str("LAUNCHPAD_REVISION_OVERRIDE", ""),
 		GitHubToken:       strings.TrimSpace(getenv("GITHUB_TOKEN")),
 		GitHubEnabled:     boolean("LAUNCHPAD_GITHUB_ENABLED", true),
-		PlatformRepoURL:   str("LAUNCHPAD_PLATFORM_REPO_URL", "https://github.com/YashasviRasmit/bupyqs.git"),
-		PlatformChartPath: str("LAUNCHPAD_PLATFORM_CHART_PATH", "launchpad/charts/preview-app"),
+		PlatformRepoURL:   str("LAUNCHPAD_PLATFORM_REPO_URL", "https://github.com/YashasviRasmit/launchpad.git"),
+		PlatformChartPath: str("LAUNCHPAD_PLATFORM_CHART_PATH", "charts/preview-app"),
 		LinkArgoCD:        str("LAUNCHPAD_LINK_ARGOCD", "http://argocd.localtest.me"),
 		LinkGrafana:       str("LAUNCHPAD_LINK_GRAFANA", "http://grafana.localtest.me"),
 		LinkPrometheus:    str("LAUNCHPAD_LINK_PROMETHEUS", "http://prometheus.localtest.me"),
-		LinkRepo:          str("LAUNCHPAD_LINK_REPO", "https://github.com/YashasviRasmit/bupyqs"),
+		LinkRepo:          str("LAUNCHPAD_LINK_REPO", "https://github.com/YashasviRasmit/launchpad"),
 	}
 
 	defaultJanitor := "0s"

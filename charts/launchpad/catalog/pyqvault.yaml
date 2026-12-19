@@ -9,7 +9,10 @@ metadata:
   annotations:
     github.com/project-slug: YashasviRasmit/bupyqs
     launchpad.dev/image: ghcr.io/yashasvirasmit/pyqvault
-    launchpad.dev/chart-path: launchpad/charts/preview-app
+    # The preview chart is shared and lives in the Launchpad repository, not in bupyqs.
+    launchpad.dev/chart-repo: https://github.com/YashasviRasmit/launchpad.git
+    launchpad.dev/chart-path: charts/preview-app
+    launchpad.dev/chart-revision: main
     launchpad.dev/default-revision: main
     launchpad.dev/port: "8080"
     launchpad.dev/health-path: /healthz

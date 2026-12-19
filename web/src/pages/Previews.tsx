@@ -169,7 +169,12 @@ function PreviewRow({ p, now, busy, onExtend, onDelete }: RowProps) {
       <div role="cell">
         <span className="ref">{p.kind === "pr" || p.pr ? `PR #${p.pr}` : "main"}</span>
         <span className="muted small">
-          commit <code>{shortRevision(p.revision)}</code>, image <code>{p.imageTag}</code>
+          {/^[0-9a-f]{7,40}$/.test(p.revision) ? (
+            <>commit <code>{shortRevision(p.revision)}</code>, image <code>{p.imageTag}</code></>
+          ) : (
+            // Shared charts deploy from a branch of the platform; the code version is the image tag.
+            <>image <code>{p.imageTag}</code>, chart from <code>{p.revision}</code></>
+          )}
         </span>
       </div>
       <div role="cell" className="cell-status">

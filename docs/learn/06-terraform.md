@@ -30,7 +30,7 @@ Prometheus CRDs to exist first.
 ## Try it
 
 ```bash
-cd launchpad/terraform
+cd terraform
 terraform plan                                   # nothing to do after make up
 terraform state list
 terraform output

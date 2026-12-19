@@ -11,10 +11,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/YashasviRasmit/bupyqs/launchpad/api/internal/catalog"
+	"github.com/YashasviRasmit/launchpad/api/internal/catalog"
 )
 
-var opts = Options{PlatformRepoURL: "https://github.com/YashasviRasmit/bupyqs.git", PlatformChartPath: "launchpad/charts/preview-app"}
+var opts = Options{PlatformRepoURL: "https://github.com/YashasviRasmit/launchpad.git", PlatformChartPath: "charts/preview-app"}
 
 func unzip(t *testing.T, b []byte) map[string]string {
 	t.Helper()

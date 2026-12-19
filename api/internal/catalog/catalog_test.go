@@ -17,7 +17,7 @@ metadata:
   annotations:
     github.com/project-slug: YashasviRasmit/bupyqs
     launchpad.dev/image: ghcr.io/yashasvirasmit/pyqvault
-    launchpad.dev/chart-path: launchpad/charts/preview-app
+    launchpad.dev/chart-path: charts/preview-app
   tags: [website]
   links:
     - url: https://bupyqs.vercel.app

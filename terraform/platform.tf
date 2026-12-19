@@ -100,7 +100,7 @@ resource "terraform_data" "load_images" {
 }
 
 # Launchpad itself, plus the Gateway, Argo CD project, pull request ApplicationSet and
-# monitoring rules (see launchpad/charts/launchpad).
+# monitoring rules (see charts/launchpad).
 resource "helm_release" "launchpad" {
   name      = "launchpad"
   namespace = kubernetes_namespace_v1.platform["launchpad"].metadata[0].name

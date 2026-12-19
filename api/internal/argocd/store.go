@@ -19,7 +19,7 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	"k8s.io/client-go/dynamic"
 
-	"github.com/YashasviRasmit/bupyqs/launchpad/api/internal/preview"
+	"github.com/YashasviRasmit/launchpad/api/internal/preview"
 )
 
 // ApplicationGVR identifies Argo CD Applications in the Kubernetes API.

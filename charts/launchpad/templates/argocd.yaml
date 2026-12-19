@@ -46,8 +46,8 @@ spec:
   generators:
     - pullRequest:
         github:
-          owner: {{ $.Values.repo.owner }}
-          repo: {{ $.Values.repo.name }}
+          owner: {{ $svc.repo.owner }}
+          repo: {{ $svc.repo.name }}
           labels:
             - {{ $.Values.prPreviews.label }}
           {{- if $.Values.portal.githubTokenSecret }}
@@ -76,8 +76,8 @@ spec:
       project: {{ $.Values.argocd.project }}
       source:
         repoURL: {{ include "launchpad.repoURL" $ | quote }}
-        # The chart comes from the pull request's own commit, so chart changes get previewed too.
-        targetRevision: '{{ "{{ .head_sha }}" }}'
+        # The shared chart comes from this repository; only the image changes per pull request.
+        targetRevision: {{ $.Values.repo.revisionOverride | default $.Values.repo.revision | quote }}
         path: {{ $svc.chartPath }}
         helm:
           releaseName: {{ $svc.name }}

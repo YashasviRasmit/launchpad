@@ -76,8 +76,8 @@ Keep the code in your Linux home folder. Files under `/mnt/c` are much slower an
 confuse file watchers.
 
 ```bash
-cd ~ && git clone https://github.com/YashasviRasmit/bupyqs.git
-cd bupyqs/launchpad
+cd ~ && git clone https://github.com/YashasviRasmit/launchpad.git
+cd launchpad
 make up
 ```
 

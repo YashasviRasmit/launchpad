@@ -18,7 +18,7 @@ func TestHandlerWithoutBuildIsNil(t *testing.T) {
 
 func TestHandlerServesAssetsAndFallsBackToIndex(t *testing.T) {
 	if _, err := os.Stat("dist/index.html"); err != nil {
-		t.Skip("no UI build embedded; run npm run build in launchpad/web and copy dist here")
+		t.Skip("no UI build embedded; run npm run build in web and copy dist here")
 	}
 	h := Handler()
 	for path, want := range map[string]int{"/": 200, "/previews/some-name": 200, "/catalog": 200} {

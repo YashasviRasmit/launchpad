@@ -12,10 +12,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/YashasviRasmit/bupyqs/launchpad/api/internal/catalog"
-	"github.com/YashasviRasmit/bupyqs/launchpad/api/internal/github"
-	"github.com/YashasviRasmit/bupyqs/launchpad/api/internal/preview"
-	"github.com/YashasviRasmit/bupyqs/launchpad/api/internal/scaffold"
+	"github.com/YashasviRasmit/launchpad/api/internal/catalog"
+	"github.com/YashasviRasmit/launchpad/api/internal/github"
+	"github.com/YashasviRasmit/launchpad/api/internal/preview"
+	"github.com/YashasviRasmit/launchpad/api/internal/scaffold"
 )
 
 type fakeGitHub struct {
@@ -46,7 +46,7 @@ func testCatalog(t *testing.T) *catalog.Catalog {
 	c, err := catalog.New([]catalog.Service{{
 		Name: "pyqvault", Title: "PYQ Vault", Previewable: true, RepoSlug: "YashasviRasmit/bupyqs",
 		RepoURL: "https://github.com/YashasviRasmit/bupyqs.git", Image: "ghcr.io/yashasvirasmit/pyqvault",
-		ChartPath: "launchpad/charts/preview-app", DefaultRevision: "main", Port: 8080, HealthPath: "/healthz",
+		ChartPath: "charts/preview-app", DefaultRevision: "main", Port: 8080, HealthPath: "/healthz",
 	}})
 	if err != nil {
 		t.Fatal(err)
@@ -66,7 +66,7 @@ func newTestServer(t *testing.T, store preview.Store, gh *fakeGitHub) http.Handl
 	return New(Deps{
 		Manager: m, Catalog: cat, GitHub: lister, Mode: "test", Version: "v-test",
 		Logger:   slog.New(slog.NewTextHandler(io.Discard, nil)),
-		Scaffold: scaffold.Options{PlatformRepoURL: "https://github.com/YashasviRasmit/bupyqs.git", PlatformChartPath: "launchpad/charts/preview-app"},
+		Scaffold: scaffold.Options{PlatformRepoURL: "https://github.com/YashasviRasmit/launchpad.git", PlatformChartPath: "charts/preview-app"},
 		Ready:    func(ctx context.Context) error { _, err := store.List(ctx); return err },
 	})
 }

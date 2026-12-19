@@ -8,6 +8,5 @@ terraform
 tests
 docs
 deploy
-apps
 scripts
 **/.terraform
