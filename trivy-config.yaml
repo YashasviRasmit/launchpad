@@ -1,5 +1,7 @@
+# Not named trivy.yaml on purpose: Trivy loads that name automatically, and these
+# settings (exit code 1) must not apply to the image scans in images.yml.
 # Trivy settings for scanning Launchpad's Dockerfiles, Helm charts and Terraform
-# for misconfigurations (`trivy config .` from this folder, and in CI).
+# for misconfigurations (`trivy config -c trivy-config.yaml .`, and in CI).
 severity:
   - HIGH
   - CRITICAL

@@ -14,7 +14,7 @@ who can do what in the cluster, and what a compromised container could reach.
 | Actions pinned by commit SHA (tags can be moved by an attacker, as happened to trivy-action in March 2026) | all workflows |
 | Least-privilege `permissions:` per job | all workflows |
 | Trivy image scan; fixable criticals fail the build; results in GitHub code scanning | `images.yml` |
-| Trivy config scan of Dockerfiles, charts and Terraform | `ci.yml`, [`trivy.yaml`](../../trivy.yaml) |
+| Trivy config scan of Dockerfiles, charts and Terraform | `ci.yml`, [`trivy-config.yaml`](../../trivy-config.yaml) |
 | CodeQL static analysis | `codeql.yml` |
 | SBOM and SLSA provenance attached to images | `images.yml` |
 | cosign keyless signing (identity from GitHub OIDC, no keys to leak) | `images.yml` |

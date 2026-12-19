@@ -10,7 +10,7 @@ COPY web/ ./
 RUN npm run build
 
 # 2. Build the API with the UI embedded.
-FROM golang:1.27-alpine AS api
+FROM golang:1.27.5-alpine AS api
 WORKDIR /src
 COPY api/go.mod api/go.sum ./
 RUN go mod download
